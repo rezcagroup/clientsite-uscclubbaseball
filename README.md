@@ -10,7 +10,7 @@ Plain HTML/CSS/JS, no build step — deployable as-is on Vercel, Netlify, GitHub
 - `about.html` — club history, D1/D2 overview, board members
 - `roster.html` — D1 / D2 roster tables
 - `schedule.html` — standings, stat leaders, links to live NCBA/GameChanger schedules
-- `donate.html` — GoFundMe + Venmo
+- `donate.html` — UofSC giving link + Venmo
 - `join.html` — interest form + tryout FAQ
 - `404.html`
 - `assets/css/style.css` — shared styles (garnet/black theme, Anton + Inter)
