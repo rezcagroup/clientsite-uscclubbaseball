@@ -31,6 +31,33 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // Donate page fundraising tracker (numbers come from data-goal / data-raised)
+  var tracker = document.querySelector(".fund-tracker");
+  if (tracker) {
+    var goal = Number(tracker.getAttribute("data-goal")) || 0;
+    var raised = Number(tracker.getAttribute("data-raised")) || 0;
+    var pct = goal > 0 ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
+    var money = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+    var set = function (key, val) {
+      tracker.querySelectorAll('[data-fund="' + key + '"]').forEach(function (el) { el.textContent = val; });
+    };
+    set("raised", money(raised));
+    set("goal", money(goal));
+    set("goal-inline", money(goal));
+    set("togo", money(Math.max(0, goal - raised)));
+    set("pct", pct + "%");
+    var bar = tracker.querySelector(".fund-track");
+    if (bar) { bar.setAttribute("aria-valuemax", goal); bar.setAttribute("aria-valuenow", raised); }
+    requestAnimationFrame(function () {
+      var fill = tracker.querySelector('[data-fund="fill"]');
+      var knob = tracker.querySelector('[data-fund="knob"]');
+      var pctFill = tracker.querySelector('[data-fund="pct-fill"]');
+      if (fill) fill.style.width = pct + "%";
+      if (knob) knob.style.left = pct + "%";
+      if (pctFill) pctFill.style.width = pct + "%";
+    });
+  }
+
   // Set current year in footer
   var yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

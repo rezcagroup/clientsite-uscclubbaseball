@@ -60,7 +60,7 @@
   </div>
 </header>
 
-<section class="page-hero">
+<section class="page-hero donate-hero">
   <div class="wrap">
     <div class="eyebrow">Support the club</div>
     <h1>Help us reach new heights</h1>
@@ -68,26 +68,56 @@
   </div>
 </section>
 
+<!-- Fundraising tracker: update data-raised (and data-goal) to change every number below -->
+<section class="fund-tracker" data-goal="10000" data-raised="0">
+  <div class="wrap">
+    <div class="fund-bar-row">
+      <div class="fund-raised">
+        <div class="fund-label">Pledged so far</div>
+        <div class="fund-big" data-fund="raised">$0</div>
+      </div>
+      <div class="fund-track-wrap">
+        <div class="fund-track" role="progressbar" aria-label="Fundraising progress" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0">
+          <div class="fund-fill" data-fund="fill"></div>
+          <div class="fund-knob" data-fund="knob"></div>
+        </div>
+        <div class="fund-track-labels"><span>$0</span><span>Team goal &middot; <span data-fund="goal-inline">$10,000</span></span></div>
+      </div>
+      <div class="fund-togo">
+        <div class="fund-mid" data-fund="togo">$10,000</div>
+        <div class="fund-label">To go</div>
+      </div>
+    </div>
+    <div class="fund-stats">
+      <div class="fund-stat">
+        <div class="fund-stat-num" data-fund="goal">$10,000</div>
+        <span class="fund-stat-rule"></span>
+        <div class="fund-label">Fundraising goal</div>
+      </div>
+      <div class="fund-stat">
+        <div class="fund-stat-num" data-fund="pct">0%</div>
+        <span class="fund-stat-rule fund-stat-rule-pct"><span data-fund="pct-fill"></span></span>
+        <div class="fund-label">Funded so far</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
-    <div class="grid grid-2">
-      <div class="card">
-        <span class="badge">UofSC Giving</span>
-        <h3 style="margin-top:14px">Give online</h3>
-        <p>Give to <strong style="color:#fff">The USC Club Baseball Fund (a32999)</strong> through the University of South Carolina's official giving site, under Student Affairs and Academic Support. Gifts of any size go straight toward tournament travel, home-field rentals, new jerseys and equipment.</p>
-        <a class="btn btn-primary btn-block" href="https://connect.sc.edu/direct-your-gift?cat=Student%20Affairs%20and%20Academic%20Support&amp;fund=bb45e499-2be4-4980-81b8-72c085c942f8" target="_blank" rel="noopener">Give Through UofSC</a>
-        <p style="margin-top:16px;font-size:0.88rem">Questions about your gift or your receipt? Contact the UofSC gift office:<br>
-          Phone: <a href="tel:+18037776297">803-777-6297</a><br>
-          Toll free: <a href="tel:+18773492106">877-349-2106</a><br>
-          Email: <a href="mailto:scgift@mailbox.sc.edu">scgift@mailbox.sc.edu</a></p>
-        <p style="font-size:0.88rem">For any other information, email <a href="mailto:Mluca@email.sc.edu">Mluca@email.sc.edu</a></p>
+    <div class="card give-card">
+      <span class="badge">UofSC Giving</span>
+      <h3 style="margin-top:14px">Give online</h3>
+      <p>Give to <strong style="color:#fff">The USC Club Baseball Fund (a32999)</strong> through the University of South Carolina's official giving site. The button below opens the gift form with our fund already selected. Gifts of any size go straight toward tournament travel, home-field rentals, new jerseys and equipment.</p>
+      <a class="btn btn-primary btn-block" href="https://connect.sc.edu/direct-your-gift?cat=Student%20Affairs%20and%20Academic%20Support&amp;fund=bb45e499-2be4-4980-81b8-72c085c942f8" target="_blank" rel="noopener">Give to the Club Baseball Fund</a>
+      <div class="give-confirm">
+        <strong>After you give:</strong> please text a screenshot of your donation receipt to <a href="sms:+19147270299">(914) 727-0299</a> so the club can confirm your donation and communicate with the school about it.
       </div>
-      <div class="card">
-        <span class="badge">Venmo</span>
-        <h3 style="margin-top:14px">Quick contribution</h3>
-        <p>Prefer Venmo? Send whatever you can to the club directly. We appreciate every bit of support.</p>
-        <a class="btn btn-block" href="https://venmo.com/USC-ClubBaseball" target="_blank" rel="noopener">@USC-ClubBaseball</a>
-      </div>
+      <p style="margin-top:18px;font-size:0.88rem">Questions about your gift or your receipt? Contact the UofSC gift office:<br>
+        Phone: <a href="tel:+18037776297">803-777-6297</a><br>
+        Toll free: <a href="tel:+18773492106">877-349-2106</a><br>
+        Email: <a href="mailto:scgift@mailbox.sc.edu">scgift@mailbox.sc.edu</a></p>
+      <p style="font-size:0.88rem">For any other information, email <a href="mailto:Mluca@email.sc.edu">Mluca@email.sc.edu</a></p>
     </div>
   </div>
 </section>
