@@ -58,6 +58,36 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Donate page player leaderboard (amounts come from each <li data-raised>)
+  var board = document.querySelector(".leaderboard");
+  if (board) {
+    var target = Number(board.getAttribute("data-target")) || 175;
+    var fmt = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+    var rows = Array.prototype.map.call(board.querySelectorAll("li"), function (li) {
+      return { name: li.textContent.trim(), raised: Number(li.getAttribute("data-raised")) || 0 };
+    });
+    rows.sort(function (a, b) { return b.raised - a.raised || a.name.localeCompare(b.name); });
+    board.innerHTML = "";
+    var done = 0, rank = 0, prev = null;
+    rows.forEach(function (r, i) {
+      if (r.raised !== prev) { rank = i + 1; prev = r.raised; }
+      var hit = r.raised >= target;
+      if (hit) done++;
+      var pct = Math.min(100, Math.round((r.raised / target) * 100));
+      var li = document.createElement("li");
+      li.className = "lb-row" + (hit ? " is-done" : "") + (r.raised > 0 && rank <= 3 ? " is-top" : "");
+      li.innerHTML =
+        '<span class="lb-rank">' + (r.raised > 0 ? rank : "&ndash;") + '</span>' +
+        '<span class="lb-name"></span>' +
+        '<span class="lb-bar"><span style="width:' + pct + '%"></span></span>' +
+        '<span class="lb-amt">' + fmt(r.raised) + (hit ? ' <span class="lb-check" aria-label="Goal reached">&#10003;</span>' : '') + '</span>';
+      li.querySelector(".lb-name").textContent = r.name;
+      board.appendChild(li);
+    });
+    document.querySelectorAll('[data-lb="done"]').forEach(function (el) { el.textContent = done; });
+    document.querySelectorAll('[data-lb="count"]').forEach(function (el) { el.textContent = rows.length; });
+  }
+
   // Set current year in footer
   var yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
